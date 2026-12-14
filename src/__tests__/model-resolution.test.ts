@@ -16,7 +16,6 @@ describe('resolveKiroModel', () => {
 
   test('keeps existing supported Claude slugs intact', () => {
     expect(resolveKiroModel('claude-sonnet-4-5')).toBe('claude-sonnet-4.5')
-    expect(resolveKiroModel('claude-sonnet-4')).toBe('claude-sonnet-4')
     expect(resolveKiroModel('claude-opus-4-8')).toBe('claude-opus-4.8')
     expect(resolveKiroModel('claude-opus-4-8-thinking')).toBe('claude-opus-4.8')
   })
@@ -50,6 +49,12 @@ describe('resolveKiroModel', () => {
 
   test('supported model list excludes removed qwen3-coder-480b slug', () => {
     expect(SUPPORTED_MODELS).not.toContain('qwen3-coder-480b')
+  })
+
+  // Kiro retired Claude Sonnet 4 on 2026-10-14, so the slug is no longer offered.
+  test('rejects the retired claude-sonnet-4 slug', () => {
+    expect(() => resolveKiroModel('claude-sonnet-4')).toThrow('Unsupported model: claude-sonnet-4')
+    expect(SUPPORTED_MODELS).not.toContain('claude-sonnet-4')
   })
 
   test('rejects unknown slugs', () => {

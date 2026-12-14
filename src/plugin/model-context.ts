@@ -40,7 +40,6 @@ export const MODEL_CONTEXT_LIMITS: Record<string, ContextLimit> = {
   auto: CONTEXT_1M,
 
   // Claude Sonnet
-  'claude-sonnet-4': CONTEXT_200K,
   'claude-sonnet-4-5': CONTEXT_200K,
   'claude-sonnet-4-6': CONTEXT_1M,
   'claude-sonnet-5': CONTEXT_1M,
@@ -64,6 +63,10 @@ export const MODEL_CONTEXT_LIMITS: Record<string, ContextLimit> = {
   'gpt-5.6-terra': CONTEXT_GPT_986K,
   'gpt-5.6-luna': CONTEXT_GPT_986K,
   'gpt-6.2-astra': CONTEXT_GPT_986K,
+  'gpt-6-luna': CONTEXT_GPT_986K,
+
+  // Amazon
+  'amazon-ergo': CONTEXT_1M,
 
   // xAI Grok
   'grok-4.7': { context: 500000, output: 64000 },

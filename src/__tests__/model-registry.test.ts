@@ -117,10 +117,40 @@ describe('model registry', () => {
       })
     })
 
+    test('advertises GPT 6 Luna with its catalog window and two-tier rate', () => {
+      // Enterprise preview: 0.2x up to 272K tokens, 0.4x above (Kiro changelog
+      // 2026-11-27); the catalog reports a 986000-token window.
+      expect(resolveKiroModel('gpt-6-luna')).toBe('gpt-6-luna')
+      expect(registry['gpt-6-luna']).toMatchObject({
+        name: 'GPT 6 Luna (0.2x/0.4x)',
+        limit: { context: 986000, output: 64000 }
+      })
+    })
+
+    test('advertises Amazon Ergo as a text-only 1M model at 1.2x', () => {
+      // Preview since 2026-12-01; Vals AI lists Ergo 1.0 as text input only.
+      expect(resolveKiroModel('amazon-ergo')).toBe('amazon-ergo')
+      expect(registry['amazon-ergo']).toMatchObject({
+        name: 'Amazon Ergo (1.2x)',
+        limit: { context: 1000000, output: 64000 },
+        modalities: { input: ['text'], output: ['text'] }
+      })
+    })
+
+    test('no longer advertises the retired Claude Sonnet 4', () => {
+      expect(registry['claude-sonnet-4']).toBeUndefined()
+    })
+
     // Effort support is unverified against the live API, so none of these
     // advertises reasoning variants or a -thinking companion yet.
     test('none advertises reasoning until verified live', () => {
-      for (const id of ['claude-haiku-5-5', 'grok-4.7', 'gpt-6.2-astra']) {
+      for (const id of [
+        'claude-haiku-5-5',
+        'grok-4.7',
+        'gpt-6.2-astra',
+        'gpt-6-luna',
+        'amazon-ergo'
+      ]) {
         expect(registry[id].reasoning).toBeUndefined()
         expect(registry[`${id}-thinking`]).toBeUndefined()
       }

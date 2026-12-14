@@ -41,11 +41,6 @@ const MODEL_SPECS: Record<string, ModelSpec> = {
   auto: { name: 'Auto', rate: '1.0x', modalities: MULTIMODAL },
 
   // Claude Sonnet
-  'claude-sonnet-4': {
-    name: 'Claude Sonnet 4.0',
-    rate: '1.3x',
-    modalities: MULTIMODAL
-  },
   'claude-sonnet-4-5': {
     name: 'Claude Sonnet 4.5',
     rate: '1.3x',
@@ -157,6 +152,22 @@ const MODEL_SPECS: Record<string, ModelSpec> = {
   'gpt-6.2-astra': {
     name: 'GPT 6.2 Astra',
     rate: '7.2x/14.4x',
+    modalities: TEXT_ONLY
+  },
+
+  // OpenAI GPT 6 Luna, Enterprise preview in Kiro (changelog 2026-11-27): 0.2x up to
+  // 272K tokens, 0.4x above. Effort support is unverified live.
+  'gpt-6-luna': {
+    name: 'GPT 6 Luna',
+    rate: '0.2x/0.4x',
+    modalities: TEXT_ONLY
+  },
+
+  // Amazon Ergo 1.0, open-weight preview in Kiro (changelog 2026-12-01). Text input
+  // only per its model card; effort support is unverified live.
+  'amazon-ergo': {
+    name: 'Amazon Ergo',
+    rate: '1.2x',
     modalities: TEXT_ONLY
   },
 

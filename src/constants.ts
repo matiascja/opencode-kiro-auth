@@ -55,7 +55,6 @@ export const MODEL_MAPPING: Record<string, string> = {
   'claude-haiku-4-5-thinking': 'claude-haiku-4.5',
   'claude-haiku-5-5': 'claude-haiku-5.5',
   // Claude Sonnet
-  'claude-sonnet-4': 'claude-sonnet-4',
   'claude-sonnet-4-5': 'claude-sonnet-4.5',
   'claude-sonnet-4-5-thinking': 'claude-sonnet-4.5',
   'claude-sonnet-4-5-1m': 'claude-sonnet-4.5-1m',
@@ -91,6 +90,9 @@ export const MODEL_MAPPING: Record<string, string> = {
   'gpt-5.6-luna': 'gpt-5.6-luna',
   // OpenAI GPT 6.2 (Enterprise preview in Kiro)
   'gpt-6.2-astra': 'gpt-6.2-astra',
+  'gpt-6-luna': 'gpt-6-luna',
+  // Amazon (open-weight preview in Kiro)
+  'amazon-ergo': 'amazon-ergo',
   // xAI Grok (experimental in Kiro)
   'grok-4.7': 'grok-4.7',
   // Auto

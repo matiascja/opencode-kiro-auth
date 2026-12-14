@@ -117,11 +117,13 @@ up the new `dist/`.
 
 Default models exposed by the plugin (all reachable as `kiro-auth/<id>`):
 
-- Claude Sonnet 4, 4.5, 4.6, 5, and 5.5.
+- Claude Sonnet 4.5, 4.6, 5, and 5.5. (Sonnet 4 was removed after Kiro retired it on
+  2026-10-14.)
 - Claude Haiku 4.5 and 5.5.
 - Claude Opus 4.5, 4.6, 4.7, 4.8, 5, and 5.5.
 - GPT 5.6 Sol, Terra, and Luna.
-- GPT 6.2 Astra (Enterprise preview in Kiro).
+- GPT 6.2 Astra and GPT 6 Luna (Enterprise previews in Kiro).
+- Amazon Ergo (open-weight preview in Kiro, text only).
 - Grok 4.7 (experimental in Kiro).
 - DeepSeek 3.2, GLM-5, MiniMax M2.5/M2.1, and Qwen3 Coder Next.
 
