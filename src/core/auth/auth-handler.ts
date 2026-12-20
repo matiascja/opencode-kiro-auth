@@ -117,12 +117,12 @@ export class AuthHandler {
     for (const acc of this.accountManager.getAccounts()) {
       if (!acc.isHealthy) continue
       try {
-        const { account: usable } = await tokenRefresher.refreshIfNeeded(
+        const { account: usable, shouldContinue } = await tokenRefresher.refreshIfNeeded(
           acc,
           this.accountManager.toAuthDetails(acc),
           toast
         )
-        if (!usable.isHealthy) continue
+        if (shouldContinue || !usable.isHealthy) continue
         await usageTracker.syncNow(usable, this.accountManager.toAuthDetails(usable))
       } catch (e) {
         logger.warn('Usage fetch failed; keeping stored value', {

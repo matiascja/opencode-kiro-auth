@@ -29,6 +29,11 @@ export function getStaleKiroCliAccountIds(
       const profileArn = account.profile_arn || account.profileArn
       const lastSync = account.last_sync || account.lastSync || 0
       const unhealthyReason = account.unhealthy_reason || account.unhealthyReason
+      if (
+        unhealthyReason === STALE_CLI_ACCOUNT_REASON &&
+        (account.is_healthy === 0 || account.isHealthy === false)
+      )
+        return false
 
       return syncedAccounts.some((synced) => {
         const sameAuthMethod = authMethod === synced.authMethod

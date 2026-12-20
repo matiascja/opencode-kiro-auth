@@ -196,8 +196,12 @@ export async function syncFromKiroCli() {
           existingById.is_healthy === 1 &&
           existingById.expires_at >= cliExpiresAt &&
           existingById.expires_at > Date.now()
-        )
+        ) {
+          // Keep unchanged CLI identities in the active set even when another
+          // profile is imported during this pass.
+          syncedAccounts.push({ id, email: resolvedEmail, authMethod, clientId, profileArn })
           continue
+        }
 
         if (usageOk) {
           const placeholderEmail = makePlaceholderEmail(

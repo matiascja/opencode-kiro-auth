@@ -5,9 +5,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { resolveIdcDefaults } from '../core/auth/idc-auth-method.js'
 import { TokenRefresher } from '../core/auth/token-refresher.js'
+import { AccountManager } from '../plugin/accounts.js'
 import { KiroTokenRefreshError } from '../plugin/errors.js'
 import { isPermanentError } from '../plugin/health.js'
 import { canWriteBackToKiroCli, deriveCliRegions } from '../plugin/sync/kiro-cli-parser.js'
+import { STALE_CLI_ACCOUNT_REASON } from '../plugin/sync/stale-accounts.js'
 
 // Shape of a real IAM Identity Center setup where the SSO instance and the
 // CodeWhisperer profile live in different regions.
@@ -155,6 +157,32 @@ describe('readIdcDefaultsFromKiroCli', () => {
   })
 })
 
+test('a replaced CLI login retries with the new account ID after a refresh failure', async () => {
+  const old: any = { id: 'old', isHealthy: true, expiresAt: 0 }
+  const active = { id: 'new', isHealthy: true, expiresAt: Date.now() + 3600000 }
+  const manager = new AccountManager([old])
+  const repository: any = {
+    invalidateCache: () => {},
+    findAll: async () => [
+      { ...old, isHealthy: false, unhealthyReason: STALE_CLI_ACCOUNT_REASON },
+      active
+    ]
+  }
+  const refresher = new TokenRefresher(
+    { token_expiry_buffer_ms: 0, auto_sync_kiro_cli: true, account_selection_strategy: 'sticky' },
+    manager,
+    async () => {},
+    repository
+  )
+  const result = await (refresher as any).handleRefreshError(
+    new KiroTokenRefreshError('Refresh failed: Resource not found', 'invalid_request'),
+    old,
+    () => {}
+  )
+  expect(result.shouldContinue).toBe(true)
+  expect(manager.getCurrentOrNext()?.id).toBe('new')
+})
+
 describe('TokenRefresher wrong-region refresh failure', () => {
   test('invalid_request is treated as permanent so re-auth happens immediately', async () => {
     const account: any = {
@@ -174,7 +202,7 @@ describe('TokenRefresher wrong-region refresh failure', () => {
     const repository: any = {
       invalidateCache: () => {},
       findAll: async () => [],
-      batchSave: async () => {}
+      save: async () => {}
     }
     const refresher = new TokenRefresher(
       {

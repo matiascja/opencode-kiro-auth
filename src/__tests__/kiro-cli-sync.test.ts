@@ -1,6 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 import { mergeAccounts } from '../plugin/storage/locked-operations.js'
-import { getStaleKiroCliAccountIds } from '../plugin/sync/stale-accounts.js'
+import {
+  getStaleKiroCliAccountIds,
+  STALE_CLI_ACCOUNT_REASON
+} from '../plugin/sync/stale-accounts.js'
 import type { ManagedAccount } from '../plugin/types.js'
 
 function account(overrides: Partial<ManagedAccount> = {}): ManagedAccount {
@@ -23,6 +26,15 @@ function account(overrides: Partial<ManagedAccount> = {}): ManagedAccount {
 }
 
 describe('Kiro CLI account sync', () => {
+  test('repeat sync does not reset the cleanup clock on replaced accounts', () => {
+    const stale = account({
+      id: 'old',
+      isHealthy: false,
+      unhealthyReason: STALE_CLI_ACCOUNT_REASON
+    })
+    expect(getStaleKiroCliAccountIds([stale], [account()])).toEqual([])
+  })
+
   test('healthy CLI credentials recover an account with a previous permanent refresh error', () => {
     const existing = account({
       isHealthy: false,
