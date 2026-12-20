@@ -11,7 +11,7 @@ interface AccountSelectorConfig {
 }
 
 export class AccountSelector {
-  private triedEmptySync = false
+  private emptySync?: Promise<void>
   private circuitBreakerTrips = 0
   private lastCircuitBreakerReset = Date.now()
 
@@ -27,9 +27,12 @@ export class AccountSelector {
 
     let count = this.accountManager.getAccountCount()
 
-    if (count === 0 && this.config.auto_sync_kiro_cli && !this.triedEmptySync) {
-      this.triedEmptySync = true
-      await this.handleEmptyAccounts()
+    if (count === 0 && this.config.auto_sync_kiro_cli) {
+      // Login can finish after startup. Share only the in-flight attempt.
+      this.emptySync ??= this.handleEmptyAccounts().finally(() => {
+        this.emptySync = undefined
+      })
+      await this.emptySync
       count = this.accountManager.getAccountCount()
     }
 
@@ -67,8 +70,8 @@ export class AccountSelector {
     await this.syncFromKiroCli()
     this.repository.invalidateCache()
     const accounts = await this.repository.findAll()
-    for (const a of accounts) {
-      this.accountManager.addAccount(a)
+    if (accounts.length && this.accountManager.getAccountCount() === 0) {
+      this.accountManager.replaceFromSync(accounts)
     }
   }
 
