@@ -8,6 +8,7 @@ import {
   injectSystemPrompt
 } from '../infrastructure/transformers/history-builder.js'
 import {
+  answerUnansweredToolUses,
   findOriginalToolCall,
   getContentText,
   mergeAdjacentMessages
@@ -275,6 +276,7 @@ function buildCodeWhispererRequest(
     if (finalCurTrs.length) ctx.toolResults = deduplicateToolResults(finalCurTrs)
     if (cwTools.length) ctx.tools = cwTools
     if (Object.keys(ctx).length) uim.userInputMessageContext = ctx
+    answerUnansweredToolUses([...history, request.conversationState.currentMessage])
     const hasToolsInHistory = historyHasToolCalling(history)
     if (hasToolsInHistory) {
       const toolNamesInHistory = extractToolNamesFromHistory(history)

@@ -35,6 +35,38 @@ export function sanitizeHistory(history: CodeWhispererMessage[]): CodeWhispererM
   return result
 }
 
+export const INTERRUPTED_TOOL_RESULT_TEXT = 'Tool call was interrupted before it returned a result.'
+
+/**
+ * The API rejects an assistant turn whose tool calls are not all answered by the
+ * user turn right after it ("`tool_use` ids were found without `tool_result` blocks
+ * immediately after"). That happens when opencode replays a tool batch the user
+ * aborted or that never finished. Answer every unanswered call with an error result
+ * so the conversation stays valid and the model still sees what it attempted.
+ *
+ * Mutates `entries` in place; it must be the full sequence, history then current message.
+ */
+export function answerUnansweredToolUses(entries: CodeWhispererMessage[]): void {
+  for (let i = 0; i < entries.length - 1; i++) {
+    const toolUses = entries[i]?.assistantResponseMessage?.toolUses
+    const next = entries[i + 1]?.userInputMessage
+    if (!toolUses?.length || !next) continue
+
+    const ctx = (next.userInputMessageContext ??= {})
+    const results = (ctx.toolResults ??= [])
+    const answered = new Set(results.map((r) => r.toolUseId))
+    for (const toolUse of toolUses) {
+      if (answered.has(toolUse.toolUseId)) continue
+      answered.add(toolUse.toolUseId)
+      results.push({
+        content: [{ text: INTERRUPTED_TOOL_RESULT_TEXT }],
+        status: 'error',
+        toolUseId: toolUse.toolUseId
+      })
+    }
+  }
+}
+
 export function findOriginalToolCall(msgs: any[], toolUseId: string): any | null {
   for (const m of msgs) {
     if (m.role === 'assistant') {
