@@ -2,7 +2,7 @@ import type { AccountRepository } from '../../infrastructure/database/account-re
 import { accessTokenExpired } from '../../kiro/auth'
 import type { AccountManager } from '../../plugin/accounts'
 import { KiroTokenRefreshError } from '../../plugin/errors'
-import { isPermanentError } from '../../plugin/health'
+import { IDC_REFRESH_REJECTED, isPermanentError } from '../../plugin/health'
 import * as logger from '../../plugin/logger'
 import { STALE_CLI_ACCOUNT_REASON } from '../../plugin/sync/stale-accounts'
 import { refreshAccessToken } from '../../plugin/token'
@@ -149,9 +149,15 @@ export class TokenRefresher {
       return recovered
     }
 
+    const rejectedIdcSession =
+      account.authMethod === 'idc' &&
+      error instanceof KiroTokenRefreshError &&
+      error.code === 'invalid_request' &&
+      error.message === 'Refresh failed: Invalid request'
     if (
       error instanceof KiroTokenRefreshError &&
-      (error.code === 'ExpiredTokenException' ||
+      (rejectedIdcSession ||
+        error.code === 'ExpiredTokenException' ||
         error.code === 'InvalidTokenException' ||
         error.code === 'ExpiredClientException' ||
         error.code === 'HTTP_401' ||
@@ -165,8 +171,9 @@ export class TokenRefresher {
       // which used to burn max_request_iterations refresh attempts (~10) before the
       // re-auth kicked in. Persist the descriptive message when the code alone
       // would not mark the account as permanently broken.
-      const reason =
-        !isPermanentError(error.code) && isPermanentError(error.message)
+      const reason = rejectedIdcSession
+        ? IDC_REFRESH_REJECTED
+        : !isPermanentError(error.code) && isPermanentError(error.message)
           ? error.message
           : error.code || error.message
       this.accountManager.markUnhealthy(account, reason)

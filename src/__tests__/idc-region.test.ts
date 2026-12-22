@@ -184,45 +184,49 @@ test('a replaced CLI login retries with the new account ID after a refresh failu
 })
 
 describe('TokenRefresher wrong-region refresh failure', () => {
-  test('invalid_request is treated as permanent so re-auth happens immediately', async () => {
-    const account: any = {
-      id: 'acc',
-      email: 'user@example.com',
-      accessToken: 'expired',
-      expiresAt: Date.now() - 60_000
-    }
-    const reasons: string[] = []
-    const accountManager: any = {
-      markUnhealthy: (_: any, reason: string) => reasons.push(reason),
-      getAccounts: () => [account],
-      toAuthDetails: (a: any) => ({ access: a.accessToken, expires: a.expiresAt })
-    }
-    // No credentials recovered from kiro-cli: the account is not found after sync.
-    // (Avoids depending on accessTokenExpired, which other test files mock globally.)
-    const repository: any = {
-      invalidateCache: () => {},
-      findAll: async () => [],
-      save: async () => {}
-    }
-    const refresher = new TokenRefresher(
-      {
-        token_expiry_buffer_ms: 0,
-        auto_sync_kiro_cli: false,
-        account_selection_strategy: 'sticky'
-      },
-      accountManager,
-      async () => {},
-      repository
-    )
+  test.each(['Invalid token provided', 'Invalid request'])(
+    'IDC refresh rejection: %s',
+    async (message) => {
+      const account: any = {
+        id: 'acc',
+        authMethod: 'idc',
+        email: 'user@example.com',
+        accessToken: 'expired',
+        expiresAt: Date.now() - 60_000
+      }
+      const reasons: string[] = []
+      const accountManager: any = {
+        markUnhealthy: (_: any, reason: string) => reasons.push(reason),
+        getAccounts: () => [account],
+        toAuthDetails: (a: any) => ({ access: a.accessToken, expires: a.expiresAt })
+      }
+      // No credentials recovered from kiro-cli: the account is not found after sync.
+      // (Avoids depending on accessTokenExpired, which other test files mock globally.)
+      const repository: any = {
+        invalidateCache: () => {},
+        findAll: async () => [],
+        save: async () => {}
+      }
+      const refresher = new TokenRefresher(
+        {
+          token_expiry_buffer_ms: 0,
+          auto_sync_kiro_cli: false,
+          account_selection_strategy: 'sticky'
+        },
+        accountManager,
+        async () => {},
+        repository
+      )
 
-    const result = await (refresher as any).handleRefreshError(
-      new KiroTokenRefreshError('Refresh failed: Invalid token provided', 'invalid_request'),
-      account,
-      () => {}
-    )
+      const result = await (refresher as any).handleRefreshError(
+        new KiroTokenRefreshError(`Refresh failed: ${message}`, 'invalid_request'),
+        account,
+        () => {}
+      )
 
-    expect(result.shouldContinue).toBe(true)
-    expect(reasons).toEqual(['Refresh failed: Invalid token provided'])
-    expect(isPermanentError(reasons[0])).toBe(true)
-  })
+      expect(result.shouldContinue).toBe(true)
+      expect(reasons).toHaveLength(1)
+      expect(isPermanentError(reasons[0])).toBe(true)
+    }
+  )
 })

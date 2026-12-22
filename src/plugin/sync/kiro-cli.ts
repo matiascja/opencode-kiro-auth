@@ -1,6 +1,7 @@
 import Database from 'libsql'
 import { existsSync } from 'node:fs'
 import { createDeterministicAccountId } from '../accounts'
+import { IDC_REFRESH_REJECTED } from '../health'
 import * as logger from '../logger'
 import { kiroDb } from '../storage/sqlite'
 import { fetchUsageLimits } from '../usage'
@@ -190,6 +191,14 @@ export async function syncFromKiroCli() {
           !!existingById &&
           (existingById.region !== serviceRegion ||
             (existingById.oidc_region || existingById.region) !== oidcRegion)
+        // Do not resurrect rejected credentials while waiting for user approval.
+        if (
+          !regionMismatch &&
+          existingById?.unhealthy_reason === IDC_REFRESH_REJECTED &&
+          existingById.refresh_token === refreshToken &&
+          existingById.access_token === accessToken
+        )
+          continue
         if (
           existingById &&
           !regionMismatch &&

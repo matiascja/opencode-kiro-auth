@@ -1,6 +1,9 @@
+export const IDC_REFRESH_REJECTED = 'IDC refresh rejected: sign-in required'
+
 export function isPermanentError(reason?: string): boolean {
   if (!reason) return false
   return (
+    reason === IDC_REFRESH_REJECTED ||
     reason.includes('Invalid refresh token') ||
     reason.includes('Invalid token provided') ||
     reason.includes('Invalid grant provided') ||

@@ -60,6 +60,21 @@ const freshAccount = () => ({
 })
 
 describe('RequestHandler Kiro CLI recovery', () => {
+  test('returns actionable sign-in instructions when no CLI login can be recovered', async () => {
+    const { handler } = createHarness({ autoSync: false, syncedAccounts: [] })
+    handler.config.max_request_iterations = 5
+    handler.config.request_timeout_ms = 5000
+    const response = await handler.handle(
+      'https://q.us-east-1.amazonaws.com/models/test',
+      {},
+      () => {}
+    )
+    expect(response.status).toBe(401)
+    const { error } = await response.json()
+    expect(error.code).toBe('kiro_sign_in_required')
+    expect(error.message).toContain('/auto-kiro')
+    expect(error.message).toContain('/connect')
+  })
   test('recovers a new Kiro CLI login without OAuth or a service restart', async () => {
     const { handler, accounts, getSyncCalls } = createHarness({
       autoSync: true,

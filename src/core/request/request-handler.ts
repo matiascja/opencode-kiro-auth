@@ -103,7 +103,13 @@ export class RequestHandler {
       if (this.allAccountsPermanentlyUnhealthy()) {
         const reauthed = await this.triggerReauth(showToast)
         if (!reauthed) {
-          throw new Error('All accounts are permanently unhealthy. Please re-authenticate.')
+          const message =
+            'Kiro sign-in required. Run /auto-kiro if available, or use /connect and select Kiro. After approving access, resend your message.'
+          showToast(message, 'warning')
+          return Response.json(
+            { error: { type: 'authentication_error', code: 'kiro_sign_in_required', message } },
+            { status: 401 }
+          )
         }
         continue
       }
