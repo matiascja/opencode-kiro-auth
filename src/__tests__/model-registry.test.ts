@@ -108,7 +108,7 @@ describe('model registry', () => {
     })
 
     test('advertises GPT 6.2 Astra with its catalog window and two-tier rate', () => {
-      // Enterprise preview: 7.2x up to 272K tokens, 14.4x above (Kiro changelog
+      // Enterprise only: 7.2x up to 272K tokens, 14.4x above (Kiro changelog
       // 2026-11-25); the catalog reports a 986000-token window.
       expect(resolveKiroModel('gpt-6.2-astra')).toBe('gpt-6.2-astra')
       expect(registry['gpt-6.2-astra']).toMatchObject({
@@ -118,7 +118,7 @@ describe('model registry', () => {
     })
 
     test('advertises GPT 6 Luna with its catalog window and two-tier rate', () => {
-      // Enterprise preview: 0.2x up to 272K tokens, 0.4x above (Kiro changelog
+      // Enterprise only: 0.2x up to 272K tokens, 0.4x above (Kiro changelog
       // 2026-11-27); the catalog reports a 986000-token window.
       expect(resolveKiroModel('gpt-6-luna')).toBe('gpt-6-luna')
       expect(registry['gpt-6-luna']).toMatchObject({

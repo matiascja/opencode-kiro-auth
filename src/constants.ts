@@ -88,12 +88,12 @@ export const MODEL_MAPPING: Record<string, string> = {
   'gpt-5.6-sol': 'gpt-5.6-sol',
   'gpt-5.6-terra': 'gpt-5.6-terra',
   'gpt-5.6-luna': 'gpt-5.6-luna',
-  // OpenAI GPT 6.2 (Enterprise preview in Kiro)
+  // OpenAI GPT 6 (Enterprise only in Kiro)
   'gpt-6.2-astra': 'gpt-6.2-astra',
   'gpt-6-luna': 'gpt-6-luna',
   // Amazon (open-weight preview in Kiro)
   'amazon-ergo': 'amazon-ergo',
-  // xAI Grok (experimental in Kiro)
+  // xAI Grok
   'grok-4.7': 'grok-4.7',
   // Auto
   auto: 'auto',

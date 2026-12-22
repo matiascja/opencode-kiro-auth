@@ -1,7 +1,7 @@
 # Model ranking
 
 Best to worst for coding and agentic work, among the models this plugin advertises.
-Last reviewed: 2026-12-14, against `kiro-cli chat --list-models` (CLI 3.3.0).
+Last reviewed: 2026-12-22, against `kiro-cli chat --list-models` (CLI 3.13.0).
 
 The ranking is an editorial judgment built from public benchmarks, not a measurement
 the plugin makes. Scores come from different harnesses and effort settings, so treat
@@ -10,14 +10,14 @@ gaps of a few points as ties. Where no comparable score exists, the row says so.
 | # | Model | Credits | Why |
 | --- | --- | --- | --- |
 | 1 | `claude-opus-5-5` | 2.0x | Beats GPT-5.6 Sol on 19 of 20 shared Vals AI benchmarks and Grok 4.7 on 23 of 25. Terminal-Bench 4.0: 66.4% vs Sol's 37.3%. Cheaper than Opus 5. |
-| 2 | `gpt-6.2-astra` | 7.2x/14.4x | Enterprise preview in Kiro, no independent scores for 6.2 yet. Its predecessor GPT-6 Astra scored 57.9% on Terminal-Bench 4.0 (OpenAI) vs Opus 5.5's 66.4%, and led Opus 5.5 on Terminal-Bench-Science (62.9% vs 47.1%, Vals AI). Far ahead of GPT-5.6 Sol, but 3.6x the cost of Opus 5.5. |
+| 2 | `gpt-6.2-astra` | 7.2x/14.4x | Enterprise only in Kiro (Active since 2026-12-14), no independent scores for 6.2 yet. Its predecessor GPT-6 Astra scored 57.9% on Terminal-Bench 4.0 (OpenAI) vs Opus 5.5's 66.4%, and led Opus 5.5 on Terminal-Bench-Science (62.9% vs 47.1%, Vals AI). Far ahead of GPT-5.6 Sol, but 3.6x the cost of Opus 5.5. |
 | 3 | `gpt-5.6-sol` | 4.4x/8.8x | 96.2% SWE-bench Verified, 85.8% Terminal-Bench 2.1 (Vals AI). More than twice the cost of Opus 5.5. |
 | 4 | `claude-opus-5` | 2.2x | Highest SWE-bench score TensorFeed tracks (97%), but Opus 5.5 replaces it at a lower price. |
 | 5 | `claude-sonnet-5-5` | 1.3x | Best quality per credit. Reported at 70.6% on Terminal-Bench 4.0, above Opus 5.5 (shattered.io); few other independent scores yet. |
 | 6 | `gpt-5.6-terra` | 2.2x/4.4x | 95.4% SWE-bench (TensorFeed), 87.4% Terminal-Bench 2.1 (OpenAI). Same price as Opus 5 with lower scores. |
 | 7 | `amazon-ergo` | 1.2x | Open-weight preview, text only. 42.9% on Terminal-Bench 4.0 (Vals AI, #2 open-weight) and Vals Index 56.2%, about level with Terra and Grok 4.7 at under half their price. Amazon's own 74.2% DeepSWE is not on Datacurve's public board. |
-| 8 | `grok-4.7` | 2.7x/5.4x | Experimental in Kiro. Vals Index 55.0, below Sol (63.7) and just under Terra (56.5); coding average 43.5% vs Opus 5.5's 67.6%. Expensive for what it delivers. |
-| 9 | `gpt-6-luna` | 0.2x/0.4x | Enterprise preview. Level with GPT-5.6 Luna on Terminal-Bench 4.0 (16.4% vs 17.3%, aicharts.io) and ahead on DeepSWE (66.6% vs 62.2%, OpenAI), at a third of the credits. The best cheap option. |
+| 8 | `grok-4.7` | 2.7x/5.4x | Active in Kiro since 2026-12-14. Vals Index 55.0, below Sol (63.7) and just under Terra (56.5); coding average 43.5% vs Opus 5.5's 67.6%. Expensive for what it delivers. |
+| 9 | `gpt-6-luna` | 0.2x/0.4x | Enterprise only (Active since 2026-12-14). Level with GPT-5.6 Luna on Terminal-Bench 4.0 (16.4% vs 17.3%, aicharts.io) and ahead on DeepSWE (66.6% vs 62.2%, OpenAI), at a third of the credits. The best cheap option. |
 | 10 | `gpt-5.6-luna` | 0.6x/1.2x | 93% SWE-bench (TensorFeed). GPT 6 Luna matches it for a third of the credits. |
 | 11 | `claude-opus-4-8` | 2.2x | 88.6% SWE-bench (TensorFeed). Superseded and pricier than Opus 5.5. |
 | 12 | `claude-opus-4-7` | 2.2x | 87.6% SWE-bench (TensorFeed). Superseded and pricier than Opus 5.5. |
