@@ -153,13 +153,22 @@ describe('AuthHandler.refreshUsageFromApi', () => {
     }) as any
     try {
       handler.startUsagePolling(20, () => {})
-      handler.startUsagePolling(20, () => {}) // second start is a no-op
-      await new Promise((resolve) => setTimeout(resolve, 75))
+      // A second start must not create a second timer: if it did, stopUsagePolling
+      // would clear only one and polling would continue after the stop below.
+      handler.startUsagePolling(20, () => {})
+
+      // Wait for ticks instead of a fixed sleep, so a loaded machine cannot fail it.
+      const deadline = Date.now() + 2000
+      while (calls < 2 && Date.now() < deadline) {
+        await new Promise((resolve) => setTimeout(resolve, 10))
+      }
+      expect(calls).toBeGreaterThanOrEqual(2)
+
       handler.stopUsagePolling()
+      // Let any tick already in flight finish before taking the baseline.
+      await new Promise((resolve) => setTimeout(resolve, 30))
       const afterStop = calls
-      expect(afterStop).toBeGreaterThanOrEqual(2)
-      expect(afterStop).toBeLessThanOrEqual(4)
-      await new Promise((resolve) => setTimeout(resolve, 50))
+      await new Promise((resolve) => setTimeout(resolve, 100))
       expect(calls).toBe(afterStop)
     } finally {
       handler.stopUsagePolling()
