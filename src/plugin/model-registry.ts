@@ -65,6 +65,15 @@ const MODEL_SPECS: Record<string, ModelSpec> = {
     modalities: MULTIMODAL,
     effort: 'companion'
   },
+  // Experimental in Kiro since 2026-12-24. Anthropic keeps 5.6 thinking always on,
+  // but Kiro accepted the base model with no effort fields in a live check on
+  // 2026-12-28, so it follows Sonnet 5.5's base + -thinking companion shape.
+  'claude-sonnet-5-6': {
+    name: 'Claude Sonnet 5.6',
+    rate: '1.3x',
+    modalities: MULTIMODAL,
+    effort: 'companion'
+  },
 
   // Claude Haiku
   'claude-haiku-4-5': {

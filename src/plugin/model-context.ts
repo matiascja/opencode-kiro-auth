@@ -44,6 +44,7 @@ export const MODEL_CONTEXT_LIMITS: Record<string, ContextLimit> = {
   'claude-sonnet-4-6': CONTEXT_1M,
   'claude-sonnet-5': CONTEXT_1M,
   'claude-sonnet-5-5': CONTEXT_1M,
+  'claude-sonnet-5-6': CONTEXT_1M,
 
   // Claude Haiku
   'claude-haiku-4-5': CONTEXT_200K,

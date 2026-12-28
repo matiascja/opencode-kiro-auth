@@ -58,6 +58,8 @@ const XHIGH_CAPABLE_MODELS = new Set([
   'claude-sonnet-5',
   'claude-sonnet-5-1m',
   'claude-sonnet-5.5',
+  // Verified live 2026-12-28: output_config.effort low/xhigh/max all accepted.
+  'claude-sonnet-5.6',
   ...GPT_REASONING_MODELS
 ])
 

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { SUPPORTED_MODELS } from '../constants.js'
 import type { Effort } from '../plugin/config/schema.js'
-import { budgetToEffort, THINKING_BUDGETS } from '../plugin/effort.js'
+import { budgetToEffort, getEffortSchemaPath, THINKING_BUDGETS } from '../plugin/effort.js'
 import { buildModelRegistry } from '../plugin/model-registry.js'
 import { getContextWindowSize, resolveKiroModel } from '../plugin/models.js'
 
@@ -24,6 +24,7 @@ const XHIGH_MODELS = [
   'claude-opus-5-5-thinking',
   'claude-sonnet-5-thinking',
   'claude-sonnet-5-5-thinking',
+  'claude-sonnet-5-6-thinking',
   ...GPT_IDS
 ]
 
@@ -46,7 +47,8 @@ describe('model registry', () => {
         'claude-sonnet-4-5-thinking',
         'claude-sonnet-4-6-thinking',
         'claude-sonnet-5-thinking',
-        'claude-sonnet-5-5-thinking'
+        'claude-sonnet-5-5-thinking',
+        'claude-sonnet-5-6-thinking'
       ].sort()
     )
   })
@@ -135,6 +137,19 @@ describe('model registry', () => {
         limit: { context: 1000000, output: 64000 },
         modalities: { input: ['text'], output: ['text'] }
       })
+    })
+
+    test('advertises Claude Sonnet 5.6 like Sonnet 5.5: 1M, 1.3x, output_config effort', () => {
+      // Experimental since 2026-12-24. Verified live on 2026-12-28: the base model
+      // answers with no effort fields, output_config.effort accepts low/xhigh/max,
+      // and reasoning.effort is rejected as not in the schema.
+      expect(resolveKiroModel('claude-sonnet-5-6')).toBe('claude-sonnet-5.6')
+      expect(resolveKiroModel('claude-sonnet-5-6-thinking')).toBe('claude-sonnet-5.6')
+      expect(registry['claude-sonnet-5-6']).toMatchObject({
+        name: 'Claude Sonnet 5.6 (1.3x)',
+        limit: { context: 1000000, output: 64000 }
+      })
+      expect(getEffortSchemaPath('claude-sonnet-5.6')).toBe('output_config')
     })
 
     test('no longer advertises the retired Claude Sonnet 4', () => {

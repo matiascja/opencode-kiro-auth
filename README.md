@@ -117,7 +117,8 @@ up the new `dist/`.
 
 Default models exposed by the plugin (all reachable as `kiro-auth/<id>`):
 
-- Claude Sonnet 4.5, 4.6, 5, and 5.5. (Sonnet 4 was removed after Kiro retired it on
+- Claude Sonnet 4.5, 4.6, 5, 5.5, and 5.6 (5.6 is experimental in Kiro, US profiles
+  only). (Sonnet 4 was removed after Kiro retired it on
   2026-10-14.)
 - Claude Haiku 4.5 and 5.5.
 - Claude Opus 4.5, 4.6, 4.7, 4.8, 5, and 5.5.
@@ -127,9 +128,14 @@ Default models exposed by the plugin (all reachable as `kiro-auth/<id>`):
 - Grok 4.7.
 - DeepSeek 3.2, GLM-5, MiniMax M2.5/M2.1, and Qwen3 Coder Next.
 
-Kiro spells the newest pair with a dot (`claude-opus-5.5`); the OpenCode-facing
-slug uses a dash, so they are `claude-opus-5-5` and `claude-sonnet-5-5`. Opus 5.5
-bills at 2.0x, slightly below Opus 5's 2.2x, with the same 1M window.
+Kiro spells the point releases with a dot (`claude-opus-5.5`, `claude-sonnet-5.6`);
+the OpenCode-facing slug uses a dash, so they are `claude-opus-5-5`,
+`claude-sonnet-5-5`, and `claude-sonnet-5-6`. Opus 5.5 bills at 2.0x, slightly below
+Opus 5's 2.2x, with the same 1M window.
+
+Anthropic keeps Claude 5.6 thinking always on, but Kiro still accepts Sonnet 5.6
+requests with no effort fields (checked live on 2026-12-28), so it gets the same base
+model plus `-thinking` companion as Sonnet 5.5.
 
 For which model to pick, see [docs/model-ranking.md](docs/model-ranking.md): a
 best-to-worst ranking with a short justification and sources. A test keeps it in sync
